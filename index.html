@@ -1,248 +1,811 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn" class="light">
 <head>
-<meta charset="utf-8">
-<title>Next Gen Gadget Shop</title>
-<meta name="claude:search" content="Next Gen Gadget Shop is an order and advance-payment tracker for an online mobile phone seller. Add customers with phone, price and advance, confirm or cancel orders, and see a date-range dashboard of sales, advances and dues. English and Bengali, light and dark themes, animated modern design, like a simple CRM ledger.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>
-:root{--bg:#f3f5fb;--card:#ffffffcc;--tx:#161a23;--mut:#6b7280;--bd:#e2e6f0;--pri:#5b5bf0;--pri2:#9b5cf6;--ok:#12a05c;--no:#e5484d;--warn:#c77a0a;--sh:0 8px 28px #5b5bf01f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f16;--card:#171a25cc;--tx:#eef0f7;--mut:#9aa1b2;--bd:#292e3d;--pri:#7c7cff;--pri2:#b07cff;--ok:#3ecf8e;--no:#ff7b80;--warn:#f5b04a;--sh:0 8px 28px #00000066;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d0f16;--card:#171a25cc;--tx:#eef0f7;--mut:#9aa1b2;--bd:#292e3d;--pri:#7c7cff;--pri2:#b07cff;--ok:#3ecf8e;--no:#ff7b80;--warn:#f5b04a;--sh:0 8px 28px #00000066;color-scheme:dark}
-*{box-sizing:border-box}
-html{height:100%}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:"Inter","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:15px;transition:background .4s,color .4s;overflow-x:hidden}
-.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.35;z-index:-1;animation:fl 14s ease-in-out infinite alternate}
-.b1{width:300px;height:300px;background:var(--pri);top:-80px;left:-80px}
-.b2{width:260px;height:260px;background:var(--pri2);bottom:-60px;right:-60px;animation-delay:-6s}
-@keyframes fl{to{transform:translate(50px,40px) scale(1.15)}}
-main{max-width:720px;margin:0 auto;padding:14px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;animation:dn .6s both}
-.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));display:grid;place-items:center;font-size:22px;animation:pu 3s ease-in-out infinite}
-@keyframes pu{50%{box-shadow:0 0 0 8px #7c7cff22}}
-.ttl{flex:1;min-width:0}
-.ttl h1{font-size:18px;margin:0;line-height:1.2;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ttl small{color:var(--mut);font-size:12px}
-.tg{display:flex;gap:6px}
-.tg button{height:36px;min-width:36px;padding:0 10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-size:13px;cursor:pointer;backdrop-filter:blur(8px);transition:transform .15s}
-.tg button:active{transform:scale(.92)}
-@keyframes dn{from{opacity:0;transform:translateY(-12px)}}
-@keyframes up{from{opacity:0;transform:translateY(16px)}}
-nav{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--bd);margin-bottom:14px;position:relative;backdrop-filter:blur(8px)}
-nav button{flex:1;padding:10px 2px;border:0;background:none;color:var(--mut);border-radius:10px;font:inherit;font-weight:600;cursor:pointer;position:relative;z-index:1;transition:color .25s}
-nav button.on{color:#fff}
-#pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 16px)/3);border-radius:10px;background:linear-gradient(135deg,var(--pri),var(--pri2));transition:transform .35s cubic-bezier(.5,1.4,.5,1);box-shadow:0 4px 14px #5b5bf055}
-section{animation:up .45s both}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh);backdrop-filter:blur(10px);transition:transform .2s,box-shadow .2s}
-.card.a{animation:up .45s both}
-.card:hover{transform:translateY(-2px)}
-label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:10px 0 4px}
-input{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--tx);font:inherit;transition:border-color .2s,box-shadow .2s}
-input:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px #7c7cff33}
-.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
-.btn{padding:11px 12px;border:0;border-radius:10px;font:inherit;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));cursor:pointer;transition:transform .15s,filter .2s}
-.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.95)}
-.btn.ok{background:var(--ok)}.btn.no{background:var(--no)}.btn.gr{background:var(--mut)}
-.btn.full{width:100%;margin-top:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;box-shadow:var(--sh);animation:up .5s both;backdrop-filter:blur(10px)}
-.stat small{color:var(--mut);display:block;font-size:12px;margin-bottom:4px}
-.stat b{font-size:21px}
-.stat.hi{grid-column:span 2;background:linear-gradient(135deg,var(--pri),var(--pri2));border:0;color:#fff}
-.stat.hi small{color:#ffffffcc}.stat.hi b{font-size:28px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chips button{padding:7px 14px;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:99px;font:inherit;font-size:13px;cursor:pointer;transition:all .2s}
-.chips button.on{background:var(--pri);border-color:var(--pri);color:#fff;transform:scale(1.05)}
-.tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;background:currentColor}
-.tag span{color:var(--bg);filter:invert(0)}
-.t-pending{color:var(--warn)}.t-confirmed{color:var(--ok)}.t-cancelled{color:var(--no)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.mut{color:var(--mut);font-size:13px}.due{color:var(--warn);font-weight:700}
-.acts{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.acts .btn{flex:1;padding:9px 6px;font-size:13px}
-.empty{text-align:center;color:var(--mut);padding:32px;animation:up .4s both}
-.hide{display:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="blob b1"></div><div class="blob b2"></div>
-<main>
-<header>
-<div class="logo">📱</div>
-<div class="ttl"><h1>Next Gen Gadget Shop</h1><small data-i="sub"></small></div>
-<div class="tg"><button id="lg" title="Language">বাং</button><button id="th" title="Theme">🌙</button><button id="out" class="hide" title="Logout">⎋</button></div>
-</header>
-<div id="login" class="card"><h2 data-i="login" style="margin:0;font-size:17px"></h2><label data-i="email"></label><input id="em" type="email" autocomplete="username"><label data-i="pass"></label><input id="pw" type="password" autocomplete="current-password"><button class="btn full" id="go" data-i="signin"></button><div class="due" id="err" style="margin-top:8px"></div></div>
-<div id="app" class="hide">
-<nav><div id="pill"></div>
-<button data-t="dash" class="on" data-i="t1"></button>
-<button data-t="add" data-i="t2"></button>
-<button data-t="list" data-i="t3"></button>
-</nav>
-
-<section id="dash">
-<div class="card">
-<div class="chips" id="rs">
-<button data-r="today" data-i="r1"></button><button data-r="7" data-i="r2"></button><button data-r="30" data-i="r3"></button><button data-r="all" data-i="r4"></button>
-</div>
-<div class="row">
-<div><label data-i="from"></label><input type="date" id="from"></div>
-<div><label data-i="to"></label><input type="date" id="to"></div>
-</div>
-</div>
-<div class="grid" id="stats"></div>
-</section>
-
-<section id="add" class="hide">
-<div class="card">
-<label data-i="name"></label><input id="n" autocomplete="off">
-<label data-i="phone"></label><input id="p" inputmode="tel" autocomplete="off">
-<label data-i="model"></label><input id="m" autocomplete="off">
-<div class="row">
-<div><label data-i="total"></label><input id="tot" type="number" inputmode="numeric" min="0"></div>
-<div><label data-i="adv"></label><input id="adv" type="number" inputmode="numeric" min="0"></div>
-</div>
-<label data-i="date"></label><input type="date" id="d">
-<div class="mut" style="margin-top:12px"><span data-i="due"></span>: <b id="dueP" class="due"></b></div>
-<button class="btn full" id="save" data-i="save"></button>
-<div class="mut" id="msg" style="margin-top:10px"></div>
-</div>
-</section>
-
-<section id="list" class="hide">
-<div class="card">
-<input id="q" data-ph="search">
-<div class="chips" style="margin-top:10px" id="fs">
-<button data-f="all" data-i="f1"></button><button data-f="pending" data-i="f2"></button><button data-f="confirmed" data-i="f3"></button><button data-f="cancelled" data-i="f4"></button>
-</div>
-</div>
-<div id="orders"></div>
-</section>
-</div>
-</main>
-
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-const fbApp=initializeApp({apiKey:"AIzaSyDMMwfQ3Z36Z_R_xlsO2yYwaW4pgWkcmYU",authDomain:"next-gen-394c2.firebaseapp.com",projectId:"next-gen-394c2",storageBucket:"next-gen-394c2.firebasestorage.app",messagingSenderId:"204507742981",appId:"1:204507742981:web:c57666276099a66de96d6c"});
-const auth=getAuth(fbApp),col=collection(getFirestore(fbApp),"orders");
-const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-let data=[];
-const $=s=>document.querySelector(s);
-const T={
-en:{sub:"Order & advance tracker",login:"Sign in",email:"Email",pass:"Password",signin:"Sign in",bad:"Wrong email or password.",m3:"Could not save. Check internet or login.",t1:"Dashboard",t2:"New customer",t3:"Orders",r1:"Today",r2:"7 days",r3:"30 days",r4:"All",from:"From",to:"To",name:"Customer name",phone:"Mobile number",model:"Phone / model",total:"Total price (৳)",adv:"Advance (৳)",date:"Date",due:"Due",save:"Save",search:"Search by name or number",f1:"All",f2:"Pending",f3:"Confirmed",f4:"Cancelled",
-s0:"Confirmed sales",s1:"Total orders",s2:"Advance collected",s3:"Confirmed orders",s4:"Due to receive",s5:"Cancelled orders",s6:"Cancelled value",s7:"Pending",
-pending:"Pending",confirmed:"Confirmed",cancelled:"Cancelled",ok:"Confirm",no:"Cancel",paid:"Got balance",re:"Back to pending",del:"Delete",sure:"Really delete?",empty:"No orders yet",tl:"Total",ad:"Advance",m1:"Please enter name and number.",m2:"Saved. Go to Orders to confirm or cancel."},
-bn:{sub:"অর্ডার ও অ্যাডভান্স হিসাব",login:"লগইন",email:"ইমেইল",pass:"পাসওয়ার্ড",signin:"লগইন করুন",bad:"ইমেইল বা পাসওয়ার্ড ভুল।",m3:"সেভ হয়নি। ইন্টারনেট বা লগইন দেখুন।",t1:"ড্যাশবোর্ড",t2:"নতুন কাস্টমার",t3:"অর্ডার",r1:"আজ",r2:"৭ দিন",r3:"৩০ দিন",r4:"সব",from:"শুরুর তারিখ",to:"শেষ তারিখ",name:"কাস্টমারের নাম",phone:"মোবাইল নম্বর",model:"কোন মোবাইল / মডেল",total:"মোট দাম (৳)",adv:"অ্যাডভান্স (৳)",date:"তারিখ",due:"বাকি",save:"সেভ করুন",search:"নাম বা নম্বর দিয়ে খুঁজুন",f1:"সব",f2:"অপেক্ষমাণ",f3:"কনফার্ম",f4:"ক্যানসেল",
-s0:"কনফার্ম সেল",s1:"মোট অর্ডার",s2:"মোট অ্যাডভান্স",s3:"কনফার্ম অর্ডার",s4:"বাকি পাব",s5:"ক্যানসেল অর্ডার",s6:"ক্যানসেলের দাম",s7:"অপেক্ষমাণ",
-pending:"অপেক্ষমাণ",confirmed:"কনফার্ম",cancelled:"ক্যানসেল",ok:"কনফার্ম",no:"ক্যানসেল",paid:"বাকি পেয়েছি",re:"আবার অপেক্ষমাণ",del:"মুছুন",sure:"নিশ্চিত মুছুন?",empty:"কোনো অর্ডার নেই",tl:"মোট",ad:"অ্যাডভান্স",m1:"নাম ও নম্বর দিন।",m2:"সেভ হয়েছে। অর্ডার ট্যাবে গিয়ে কনফার্ম বা ক্যানসেল করুন।"}};
-let lang=ls("lang")==="bn"?"bn":"en",theme=ls("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
-let filt="all",delId=null,anim=true,msgKey="",tab=0;
-const t=k=>T[lang][k];
-const fmt=n=>Number(n||0).toLocaleString(lang==="bn"?"bn-BD":"en-US");
-const tk=n=>"৳"+fmt(n);
-const num=v=>Math.max(0,Number(v)||0);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const today=()=>iso(new Date());
-
-function applyTheme(){document.documentElement.dataset.theme=theme;$("#th").textContent=theme==="dark"?"☀️":"🌙";}
-function applyLang(){
-  document.documentElement.lang=lang;$("#lg").textContent=lang==="bn"?"EN":"বাং";
-  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
-  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
-  $("#dueP").textContent=tk(num($("#tot").value)-num($("#adv").value));
-  $("#msg").textContent=msgKey?t(msgKey):"";
-  renderStats();renderList();
-}
-$("#th").onclick=()=>{theme=theme==="dark"?"light":"dark";ls("theme",theme);applyTheme();};
-$("#lg").onclick=()=>{lang=lang==="bn"?"en":"bn";ls("lang",lang);applyLang();};
-
-const tabs=["dash","add","list"];
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
-  tab=tabs.indexOf(b.dataset.t);
-  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
-  $("#pill").style.transform="translateX("+(tab*100)+"%)";
-  tabs.forEach(id=>{const s=$("#"+id);s.classList.toggle("hide",id!==b.dataset.t);if(id===b.dataset.t){s.style.animation="none";s.offsetHeight;s.style.animation="";}});
-  anim=true;renderStats();renderList();
-});
-
-function setRange(r){
-  const n=new Date();
-  if(r==="all"){$("#from").value="";$("#to").value="";}
-  else{const f=new Date();f.setDate(n.getDate()-(r==="today"?0:Number(r)-1));$("#from").value=iso(f);$("#to").value=iso(n);}
-  document.querySelectorAll("#rs button").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
-  renderStats();
-}
-document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>setRange(b.dataset.r));
-$("#from").onchange=$("#to").onchange=()=>{document.querySelectorAll("#rs button").forEach(b=>b.classList.remove("on"));renderStats();};
-document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filt=b.dataset.f;anim=true;renderList();});
-$("#q").oninput=()=>{anim=false;renderList();};
-$("#tot").oninput=$("#adv").oninput=()=>{$("#dueP").textContent=tk(num($("#tot").value)-num($("#adv").value));};
-
-$("#save").onclick=()=>{
-  const name=$("#n").value.trim(),phone=$("#p").value.trim();
-  if(!name||!phone){msgKey="m1";$("#msg").textContent=t("m1");return;}
-  const id=Date.now();setDoc(doc(col,String(id)),{id,name,phone,model:$("#m").value.trim(),total:num($("#tot").value),adv:num($("#adv").value),date:$("#d").value||today(),status:"pending",by:auth.currentUser?.email||""}).catch(()=>{msgKey="m3";$("#msg").textContent=t("m3")});
-  ["n","p","m","tot","adv"].forEach(i=>$("#"+i).value="");
-  $("#dueP").textContent=tk(0);msgKey="m2";$("#msg").textContent=t("m2");
-};
-
-function setStatus(id,st){
-  const o=data.find(x=>x.id===id);if(!o)return;
-  const a=$("#t"+id),b=$("#a"+id);
-  if(a)o.total=num(a.value);if(b)o.adv=num(b.value);
-  anim=false;updateDoc(doc(col,String(id)),{status:st,total:o.total,adv:o.adv});
-}
-function payFull(id){const o=data.find(x=>x.id===id);if(o){anim=false;updateDoc(doc(col,String(id)),{adv:o.total});}}
-function del(id){
-  if(delId!==id){delId=id;anim=false;renderList();return;}
-  delId=null;anim=false;deleteDoc(doc(col,String(id)));
-}
-
-function count(el,to,money){
-  const dur=550,s=performance.now();
-  (function f(n){const p=Math.min(1,(n-s)/dur),e=1-Math.pow(1-p,3),v=Math.round(to*e);
-    el.textContent=money?tk(v):fmt(v);if(p<1)requestAnimationFrame(f);})(s);
-}
-function renderStats(){
-  const f=$("#from").value,to=$("#to").value;
-  const R=data.filter(o=>(!f||o.date>=f)&&(!to||o.date<=to));
-  const c=R.filter(o=>o.status==="confirmed"),x=R.filter(o=>o.status==="cancelled"),p=R.filter(o=>o.status==="pending");
-  const sum=(a,k)=>a.reduce((s,o)=>s+o[k],0);
-  const S=[[0,sum(c,"total"),1,"hi"],[1,R.length],[2,sum(R,"adv"),1],[3,c.length],[4,sum(c,"total")-sum(c,"adv"),1],[5,x.length],[6,sum(x,"total"),1],[7,p.length]];
-  $("#stats").innerHTML=S.map((s,i)=>`<div class="stat ${s[3]||""}" style="animation-delay:${i*50}ms"><small>${t("s"+s[0])}</small><b data-v="${s[1]}" data-m="${s[2]||0}">0</b></div>`).join("");
-  document.querySelectorAll("#stats b").forEach(b=>count(b,Number(b.dataset.v),b.dataset.m==="1"));
-}
-function renderList(){
-  document.querySelectorAll("#fs button").forEach(b=>b.classList.toggle("on",b.dataset.f===filt));
-  const q=$("#q").value.trim().toLowerCase();
-  const L=data.filter(o=>(filt==="all"||o.status===filt)&&(!q||o.name.toLowerCase().includes(q)||o.phone.includes(q)));
-  $("#orders").innerHTML=L.length?L.map((o,i)=>{
-    const d=o.total-o.adv;let acts="";
-    if(o.status==="pending")acts=`<button class="btn ok" onclick="setStatus(${o.id},'confirmed')">${t("ok")}</button><button class="btn no" onclick="setStatus(${o.id},'cancelled')">${t("no")}</button>`;
-    else{
-      if(o.status==="confirmed"&&d>0)acts+=`<button class="btn ok" onclick="payFull(${o.id})">${t("paid")}</button>`;
-      acts+=`<button class="btn gr" onclick="setStatus(${o.id},'pending')">${t("re")}</button>`;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Next Gen Gadget Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Bengali', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
-    acts+=`<button class="btn ${delId===o.id?"no":"gr"}" onclick="del(${o.id})">${delId===o.id?t("sure"):t("del")}</button>`;
-    const mid=o.status==="pending"?`<div class="row"><div><label>${t("total")}</label><input id="t${o.id}" type="number" inputmode="numeric" value="${o.total}"></div><div><label>${t("adv")}</label><input id="a${o.id}" type="number" inputmode="numeric" value="${o.adv}"></div></div>`:`<div class="mut" style="margin-top:8px">${t("tl")} ${tk(o.total)} · ${t("ad")} ${tk(o.adv)} · <span class="due">${t("due")} ${tk(d)}</span></div>`;
-    return `<div class="card ${anim?"a":""}" style="animation-delay:${Math.min(i,8)*50}ms"><div class="top"><b>${esc(o.name)}</b><span class="tag t-${o.status}"><span>${t(o.status)}</span></span></div><div class="mut">${esc(o.phone)}${o.model?" · "+esc(o.model):""} · ${o.date}${o.by?" · "+esc(o.by.split("@")[0]):""}</div>${mid}<div class="acts">${acts}</div></div>`;
-  }).join(""):`<div class="empty">📭<br>${t("empty")}</div>`;
-}
-$("#d").value=today();
-applyTheme();applyLang();setRange("30");
-Object.assign(window,{setStatus,payFull,del});
-let unsub=null;
-onAuthStateChanged(auth,u=>{
-  $("#login").classList.toggle("hide",!!u);$("#app").classList.toggle("hide",!u);$("#out").classList.toggle("hide",!u);
-  if(unsub){unsub();unsub=null;}
-  if(u)unsub=onSnapshot(col,s=>{data=s.docs.map(d=>d.data()).sort((a,b)=>b.id-a.id);renderStats();renderList();});
-  else data=[];
-});
-$("#go").onclick=()=>{$("#err").textContent="";signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value).catch(()=>{$("#err").textContent=t("bad")});};
-$("#out").onclick=()=>signOut(auth);
-</script>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 pb-10">
+
+  <!-- Main Container -->
+  <div class="max-w-xl mx-auto px-4 pt-4">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-3 mb-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-violet-500/25 shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">Next Gen Gadget Shop</h1>
+          <p id="app-subtitle" class="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">অর্ডার ও অ্যাডভান্স হিসাব</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Language Toggle -->
+        <button id="lang-toggle" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition">
+          EN
+        </button>
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Toggle Theme" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-amber-400 shadow-sm hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition">
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Owner / Section Filter Bar -->
+    <section class="mb-4">
+      <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+        <button type="button" data-owner="all" class="owner-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-violet-700 dark:text-violet-300 shadow-sm">
+          <span>📊</span>
+          <span data-i18n="ownerAll">সর্বমোট</span>
+        </button>
+        <button type="button" data-owner="abir" class="owner-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <span>👤</span>
+          <span data-i18n="ownerAbir">আবির</span>
+        </button>
+        <button type="button" data-owner="adnan" class="owner-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <span>👤</span>
+          <span data-i18n="ownerAdnan">আদনান</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="grid grid-cols-3 gap-2 mb-5">
+      <button type="button" data-tab="dashboard" class="nav-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-violet-600 text-white shadow-md shadow-violet-500/25">
+        <span data-i18n="tabDashboard">ড্যাশবোর্ড</span>
+      </button>
+      <button type="button" data-tab="new" class="nav-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <span data-i18n="tabNew">নতুন কাস্টমার</span>
+      </button>
+      <button type="button" data-tab="orders" class="nav-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <span data-i18n="tabOrders">অর্ডার</span>
+      </button>
+    </nav>
+
+    <!-- ==================== DASHBOARD TAB ==================== -->
+    <main id="tab-dashboard" class="tab-content space-y-4 animate-fade-up">
+
+      <!-- Date Range Filter Pills -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-range="today" class="date-pill px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" data-i18n="rangeToday">আজ</button>
+            <button type="button" data-range="7d" class="date-pill px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" data-i18n="range7d">৭ দিন</button>
+            <button type="button" data-range="30d" class="date-pill px-3 py-1.5 rounded-xl text-xs font-bold transition bg-violet-600 text-white shadow-sm" data-i18n="range30d">৩০ দিন</button>
+            <button type="button" data-range="all" class="date-pill px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" data-i18n="rangeAll">সব</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <span><span data-i18n="startDate">শুরুর তারিখ</span>: <strong id="date-start-label" class="text-slate-700 dark:text-slate-200">--</strong></span>
+          <span><span data-i18n="endDate">শেষ তারিখ</span>: <strong id="date-end-label" class="text-slate-700 dark:text-slate-200">--</strong></span>
+        </div>
+      </div>
+
+      <!-- Highlighted Confirmed Sales Card -->
+      <div class="rounded-2xl p-5 bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-600 text-white shadow-xl shadow-violet-500/25 relative overflow-hidden">
+        <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/10 blur-xl"></div>
+        <div class="relative z-10 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-violet-100 mb-1" data-i18n="statConfirmedSales">কনফার্ম সেল</p>
+            <h2 id="stat-confirmed-sales" class="text-3xl font-extrabold tracking-tight">৳0</h2>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm text-xs font-bold" id="dashboard-owner-badge">
+            সর্বমোট
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Total Orders -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1" data-i18n="statTotalOrders">মোট অর্ডার</p>
+          <p id="stat-total-orders" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</p>
+        </div>
+
+        <!-- Total Advance -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1" data-i18n="statTotalAdvance">মোট অ্যাডভান্স</p>
+          <p id="stat-total-advance" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">৳0</p>
+        </div>
+
+        <!-- Confirmed Orders -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1" data-i18n="statConfirmedOrders">কনফার্ম অর্ডার</p>
+          <p id="stat-confirmed-orders" class="text-2xl font-extrabold text-violet-600 dark:text-violet-400">0</p>
+        </div>
+
+        <!-- Due Amount -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1" data-i18n="statDueAmount">বাকি পাব</p>
+          <p id="stat-due-amount" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">৳0</p>
+        </div>
+
+        <!-- Cancelled Orders -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1" data-i18n="statCancelledOrders">ক্যানসেল অর্ডার</p>
+          <p id="stat-cancelled-orders" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</p>
+        </div>
+
+        <!-- Cancelled Amount -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1" data-i18n="statCancelledAmount">ক্যানসেলের দাম</p>
+          <p id="stat-cancelled-amount" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">৳0</p>
+        </div>
+
+        <!-- Pending Orders -->
+        <div class="col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-0.5" data-i18n="statPendingOrders">অপেক্ষমাণ</p>
+            <p id="stat-pending-orders" class="text-2xl font-extrabold text-sky-600 dark:text-sky-400">0</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-300 text-xs font-bold" data-i18n="statusPending">অপেক্ষমাণ</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== NEW CUSTOMER TAB ==================== -->
+    <section id="tab-new" class="tab-content hidden animate-fade-up">
+      <form id="order-form" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+        <h2 class="text-base font-extrabold text-slate-900 dark:text-white" data-i18n="formTitle">নতুন অর্ডার যোগ করুন</h2>
+
+        <!-- Owner Selector -->
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-2" data-i18n="formOwner">সেকশন / মালিক</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="owner" value="abir" class="peer sr-only" checked />
+              <div class="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-center text-sm font-bold text-slate-600 dark:text-slate-300 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 transition">
+                <span data-i18n="ownerAbir">আবির</span>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="owner" value="adnan" class="peer sr-only" />
+              <div class="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-center text-sm font-bold text-slate-600 dark:text-slate-300 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 transition">
+                <span data-i18n="ownerAdnan">আদনান</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Customer Name -->
+        <div>
+          <label for="cust-name" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formName">কাস্টমারের নাম</label>
+          <input id="cust-name" type="text" required placeholder="যেমন: রাকিব হাসান" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        </div>
+
+        <!-- Phone Number -->
+        <div>
+          <label for="cust-phone" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formPhone">ফোন নম্বর</label>
+          <input id="cust-phone" type="tel" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        </div>
+
+        <!-- Product Name -->
+        <div>
+          <label for="prod-name" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formProduct">প্রোডাক্টের নাম / মডেল</label>
+          <input id="prod-name" type="text" required placeholder="যেমন: AirPods Pro 2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        </div>
+
+        <!-- Price & Advance -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="total-price" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formTotal">মোট দাম (৳)</label>
+            <input id="total-price" type="number" min="0" required placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          </div>
+          <div>
+            <label for="advance-paid" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formAdvance">অ্যাডভান্স (৳)</label>
+            <input id="advance-paid" type="number" min="0" value="0" required placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          </div>
+        </div>
+
+        <!-- Delivery Date -->
+        <div>
+          <label for="delivery-date" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formDelivery">ডেলিভারি তারিখ</label>
+          <input id="delivery-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        </div>
+
+        <!-- Note -->
+        <div>
+          <label for="order-note" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="formNote">নোট (ঐচ্ছিক)</label>
+          <textarea id="order-note" rows="2" placeholder="অতিরিক্ত কোনো তথ্য..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"></textarea>
+        </div>
+
+        <button type="submit" id="submit-order-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-bold text-sm shadow-lg shadow-violet-500/25 hover:opacity-95 active:scale-[0.99] transition" data-i18n="formSubmit">
+          অর্ডার সেভ করুন
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== ORDERS LIST TAB ==================== -->
+    <section id="tab-orders" class="tab-content hidden space-y-3 animate-fade-up">
+      <!-- Search & Status Filter -->
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="order-search" type="text" placeholder="নাম, ফোন বা প্রোডাক্ট খুঁজুন..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        <select id="status-filter" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500">
+          <option value="all" data-i18n="filterAll">সব স্ট্যাটাস</option>
+          <option value="pending" data-i18n="statusPending">অপেক্ষমাণ</option>
+          <option value="confirmed" data-i18n="statusConfirmed">কনফার্ম</option>
+          <option value="cancelled" data-i18n="statusCancelled">ক্যানসেল</option>
+        </select>
+      </div>
+
+      <!-- Orders Container -->
+      <div id="orders-list" class="space-y-3"></div>
+    </section>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <!-- Custom Delete Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 max-w-sm w-full border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+      <h3 class="text-base font-extrabold text-slate-900 dark:text-white" data-i18n="deleteTitle">অর্ডার মুছে ফেলবেন?</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="deleteDesc">এই অর্ডারটি স্থায়ীভাবে মুছে ফেলা হবে।</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="cancel-delete-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold" data-i18n="btnCancel">বাতিল</button>
+        <button id="confirm-delete-btn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold" data-i18n="btnDelete">মুছে ফেলুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Logic & Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== STATE ====================
+    let lang = 'bn';
+    let currentOwner = 'all'; // 'all' | 'abir' | 'adnan'
+    let currentTab = 'dashboard'; // 'dashboard' | 'new' | 'orders'
+    let currentDateRange = '30d'; // 'today' | '7d' | '30d' | 'all'
+    let orders = [];
+    let deleteTargetId = null;
+    let useFirebase = false;
+    let db = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'next-gen-gadget-shop';
+
+    // ==================== TRANSLATIONS ====================
+    const i18n = {
+      bn: {
+        subtitle: 'অর্ডার ও অ্যাডভান্স হিসাব',
+        ownerAll: 'সর্বমোট',
+        ownerAbir: 'আবির',
+        ownerAdnan: 'আদনান',
+        tabDashboard: 'ড্যাশবোর্ড',
+        tabNew: 'নতুন কাস্টমার',
+        tabOrders: 'অর্ডার',
+        rangeToday: 'আজ',
+        range7d: '৭ দিন',
+        range30d: '৩০ দিন',
+        rangeAll: 'সব',
+        startDate: 'শুরুর তারিখ',
+        endDate: 'শেষ তারিখ',
+        statConfirmedSales: 'কনফার্ম সেল',
+        statTotalOrders: 'মোট অর্ডার',
+        statTotalAdvance: 'মোট অ্যাডভান্স',
+        statConfirmedOrders: 'কনফার্ম অর্ডার',
+        statDueAmount: 'বাকি পাব',
+        statCancelledOrders: 'ক্যানসেল অর্ডার',
+        statCancelledAmount: 'ক্যানসেলের দাম',
+        statPendingOrders: 'অপেক্ষমাণ',
+        statusPending: 'অপেক্ষমাণ',
+        statusConfirmed: 'কনফার্ম',
+        statusCancelled: 'ক্যানসেল',
+        formTitle: 'নতুন অর্ডার যোগ করুন',
+        formOwner: 'সেকশন / মালিক',
+        formName: 'কাস্টমারের নাম',
+        formPhone: 'ফোন নম্বর',
+        formProduct: 'প্রোডাক্টের নাম / মডেল',
+        formTotal: 'মোট দাম (৳)',
+        formAdvance: 'অ্যাডভান্স (৳)',
+        formDelivery: 'ডেলিভারি তারিখ',
+        formNote: 'নোট (ঐচ্ছিক)',
+        formSubmit: 'অর্ডার সেভ করুন',
+        filterAll: 'সব স্ট্যাটাস',
+        deleteTitle: 'অর্ডার মুছে ফেলবেন?',
+        deleteDesc: 'এই অর্ডারটি স্থায়ীভাবে মুছে ফেলা হবে।',
+        btnCancel: 'বাতিল',
+        btnDelete: 'মুছে ফেলুন',
+        emptyOrders: 'কোনো অর্ডার পাওয়া যায়নি।',
+        savedToast: 'অর্ডার সফলভাবে সেভ হয়েছে!',
+        updatedToast: 'স্ট্যাটাস আপডেট হয়েছে!',
+        deletedToast: 'অর্ডার মুছে ফেলা হয়েছে!',
+        dueLabel: 'বাকি',
+        totalLabel: 'মোট',
+        advLabel: 'অ্যাডভান্স',
+      },
+      en: {
+        subtitle: 'Order & advance tracker',
+        ownerAll: 'Total',
+        ownerAbir: 'Abir',
+        ownerAdnan: 'Adnan',
+        tabDashboard: 'Dashboard',
+        tabNew: 'New Customer',
+        tabOrders: 'Orders',
+        rangeToday: 'Today',
+        range7d: '7 Days',
+        range30d: '30 Days',
+        rangeAll: 'All',
+        startDate: 'Start Date',
+        endDate: 'End Date',
+        statConfirmedSales: 'Confirmed Sales',
+        statTotalOrders: 'Total Orders',
+        statTotalAdvance: 'Total Advance',
+        statConfirmedOrders: 'Confirmed Orders',
+        statDueAmount: 'Due Amount',
+        statCancelledOrders: 'Cancelled Orders',
+        statCancelledAmount: 'Cancelled Amount',
+        statPendingOrders: 'Pending Orders',
+        statusPending: 'Pending',
+        statusConfirmed: 'Confirmed',
+        statusCancelled: 'Cancelled',
+        formTitle: 'Add New Order',
+        formOwner: 'Section / Owner',
+        formName: 'Customer Name',
+        formPhone: 'Phone Number',
+        formProduct: 'Product / Model',
+        formTotal: 'Total Price (৳)',
+        formAdvance: 'Advance (৳)',
+        formDelivery: 'Delivery Date',
+        formNote: 'Note (Optional)',
+        formSubmit: 'Save Order',
+        filterAll: 'All Status',
+        deleteTitle: 'Delete Order?',
+        deleteDesc: 'This order will be permanently deleted.',
+        btnCancel: 'Cancel',
+        btnDelete: 'Delete',
+        emptyOrders: 'No orders found.',
+        savedToast: 'Order saved successfully!',
+        updatedToast: 'Status updated!',
+        deletedToast: 'Order deleted!',
+        dueLabel: 'Due',
+        totalLabel: 'Total',
+        advLabel: 'Advance',
+      }
+    };
+
+    // ==================== HELPERS ====================
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => document.querySelectorAll(sel);
+
+    function showToast(msg) {
+      const toast = $('#toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function formatMoney(num) {
+      return '৳' + Number(num || 0).toLocaleString('en-IN');
+    }
+
+    function formatDateShort(date) {
+      return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    // ==================== LANGUAGE & THEME ====================
+    function applyLanguage() {
+      const dict = i18n[lang];
+      $('#app-subtitle').textContent = dict.subtitle;
+      $('#lang-toggle').textContent = lang === 'bn' ? 'EN' : 'বাং';
+      $$('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      $('#order-search').placeholder = lang === 'bn' ? 'নাম, ফোন বা প্রোডাক্ট খুঁজুন...' : 'Search name, phone or product...';
+      updateDashboardOwnerBadge();
+      renderDashboard();
+      renderOrders();
+    }
+
+    $('#lang-toggle').addEventListener('click', () => {
+      lang = lang === 'bn' ? 'en' : 'bn';
+      applyLanguage();
+    });
+
+    $('#theme-toggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      $('#theme-icon-sun').classList.toggle('hidden', !isDark);
+      $('#theme-icon-moon').classList.toggle('hidden', isDark);
+    });
+
+    // ==================== OWNER FILTER ====================
+    function updateDashboardOwnerBadge() {
+      const dict = i18n[lang];
+      const map = { all: dict.ownerAll, abir: dict.ownerAbir, adnan: dict.ownerAdnan };
+      $('#dashboard-owner-badge').textContent = map[currentOwner];
+    }
+
+    $$('.owner-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentOwner = btn.dataset.owner;
+        $$('.owner-pill').forEach((b) => {
+          const active = b.dataset.owner === currentOwner;
+          b.className = active
+            ? 'owner-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-violet-700 dark:text-violet-300 shadow-sm'
+            : 'owner-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        });
+
+        // Auto-select owner in New Customer form if Abir or Adnan is selected
+        if (currentOwner === 'abir' || currentOwner === 'adnan') {
+          const radio = document.querySelector(`input[name="owner"][value="${currentOwner}"]`);
+          if (radio) radio.checked = true;
+        }
+
+        updateDashboardOwnerBadge();
+        renderDashboard();
+        renderOrders();
+      });
+    });
+
+    // ==================== NAVIGATION TABS ====================
+    $$('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentTab = btn.dataset.tab;
+        $$('.nav-tab').forEach((b) => {
+          const active = b.dataset.tab === currentTab;
+          b.className = active
+            ? 'nav-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-violet-600 text-white shadow-md shadow-violet-500/25'
+            : 'nav-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800';
+        });
+        $$('.tab-content').forEach((sec) => sec.classList.add('hidden'));
+        $(`#tab-${currentTab}`).classList.remove('hidden');
+      });
+    });
+
+    // ==================== DATE RANGE FILTER ====================
+    function getDateBounds() {
+      const now = new Date();
+      const end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+      let start = null;
+      if (currentDateRange === 'today') {
+        start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+      } else if (currentDateRange === '7d') {
+        start = new Date(end);
+        start.setDate(start.getDate() - 6);
+        start.setHours(0, 0, 0, 0);
+      } else if (currentDateRange === '30d') {
+        start = new Date(end);
+        start.setDate(start.getDate() - 29);
+        start.setHours(0, 0, 0, 0);
+      }
+      return { start, end };
+    }
+
+    $$('.date-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentDateRange = btn.dataset.range;
+        $$('.date-pill').forEach((b) => {
+          const active = b.dataset.range === currentDateRange;
+          b.className = active
+            ? 'date-pill px-3 py-1.5 rounded-xl text-xs font-bold transition bg-violet-600 text-white shadow-sm'
+            : 'date-pill px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        });
+        renderDashboard();
+      });
+    });
+
+    // ==================== RENDER DASHBOARD ====================
+    function renderDashboard() {
+      const { start, end } = getDateBounds();
+      $('#date-start-label').textContent = start ? formatDateShort(start) : (lang === 'bn' ? 'শুরু থেকে' : 'Beginning');
+      $('#date-end-label').textContent = formatDateShort(end);
+
+      const filtered = orders.filter((o) => {
+        if (currentOwner !== 'all' && o.owner !== currentOwner) return false;
+        if (start) {
+          const created = new Date(o.createdAt || Date.now());
+          if (created < start || created > end) return false;
+        }
+        return true;
+      });
+
+      let confirmedSales = 0;
+      let totalAdvance = 0;
+      let confirmedCount = 0;
+      let dueAmount = 0;
+      let cancelledCount = 0;
+      let cancelledAmount = 0;
+      let pendingCount = 0;
+
+      filtered.forEach((o) => {
+        const total = Number(o.totalPrice || 0);
+        const adv = Number(o.advancePaid || 0);
+        const due = Math.max(0, total - adv);
+
+        if (o.status === 'confirmed') {
+          confirmedCount++;
+          confirmedSales += total;
+          totalAdvance += adv;
+          dueAmount += due;
+        } else if (o.status === 'pending') {
+          pendingCount++;
+          totalAdvance += adv;
+          dueAmount += due;
+        } else if (o.status === 'cancelled') {
+          cancelledCount++;
+          cancelledAmount += total;
+        }
+      });
+
+      $('#stat-confirmed-sales').textContent = formatMoney(confirmedSales);
+      $('#stat-total-orders').textContent = filtered.length;
+      $('#stat-total-advance').textContent = formatMoney(totalAdvance);
+      $('#stat-confirmed-orders').textContent = confirmedCount;
+      $('#stat-due-amount').textContent = formatMoney(dueAmount);
+      $('#stat-cancelled-orders').textContent = cancelledCount;
+      $('#stat-cancelled-amount').textContent = formatMoney(cancelledAmount);
+      $('#stat-pending-orders').textContent = pendingCount;
+    }
+
+    // ==================== RENDER ORDERS ====================
+    function renderOrders() {
+      const dict = i18n[lang];
+      const search = ($('#order-search').value || '').toLowerCase().trim();
+      const statusFilter = $('#status-filter').value;
+      const listEl = $('#orders-list');
+
+      const filtered = orders
+        .filter((o) => {
+          if (currentOwner !== 'all' && o.owner !== currentOwner) return false;
+          if (statusFilter !== 'all' && o.status !== statusFilter) return false;
+          if (search) {
+            const hay = `${o.customerName} ${o.phone} ${o.productName}`.toLowerCase();
+            if (!hay.includes(search)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-slate-200/80 dark:border-slate-800 text-sm font-medium text-slate-500 dark:text-slate-400">${dict.emptyOrders}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((o) => {
+        const due = Math.max(0, Number(o.totalPrice || 0) - Number(o.advancePaid || 0));
+        const ownerLabel = o.owner === 'abir' ? dict.ownerAbir : dict.ownerAdnan;
+        const ownerBadgeClass = o.owner === 'abir'
+          ? 'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300'
+          : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300';
+
+        const statusMap = {
+          pending: { label: dict.statusPending, cls: 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300' },
+          confirmed: { label: dict.statusConfirmed, cls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' },
+          cancelled: { label: dict.statusCancelled, cls: 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' },
+        };
+        const st = statusMap[o.status] || statusMap.pending;
+
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${ownerBadgeClass}">${ownerLabel}</span>
+                  <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${st.cls}">${st.label}</span>
+                </div>
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${o.customerName}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${o.phone} • ${o.productName}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-sm font-extrabold text-slate-900 dark:text-white">${formatMoney(o.totalPrice)}</p>
+                <p class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">${dict.advLabel}: ${formatMoney(o.advancePaid)}</p>
+                <p class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">${dict.dueLabel}: ${formatMoney(due)}</p>
+              </div>
+            </div>
+
+            ${o.note ? `<p class="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950 px-3 py-2 rounded-xl">${o.note}</p>` : ''}
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 gap-2 flex-wrap">
+              <span class="text-[11px] font-medium text-slate-400">📅 ${o.deliveryDate || '--'}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="window.updateOrderStatus('${o.id}', 'confirmed')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold hover:opacity-80">✓ ${dict.statusConfirmed}</button>
+                <button type="button" onclick="window.updateOrderStatus('${o.id}', 'pending')" class="px-2.5 py-1.5 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-[11px] font-bold hover:opacity-80">⏳</button>
+                <button type="button" onclick="window.updateOrderStatus('${o.id}', 'cancelled')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-[11px] font-bold hover:opacity-80">✕</button>
+                <button type="button" onclick="window.askDeleteOrder('${o.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold hover:opacity-80">🗑</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    $('#order-search').addEventListener('input', renderOrders);
+    $('#status-filter').addEventListener('change', renderOrders);
+
+    // ==================== ADD ORDER ====================
+    $('#delivery-date').valueAsDate = new Date();
+
+    $('#order-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const owner = document.querySelector('input[name="owner"]:checked').value;
+      const newOrder = {
+        owner,
+        customerName: $('#cust-name').value.trim(),
+        phone: $('#cust-phone').value.trim(),
+        productName: $('#prod-name').value.trim(),
+        totalPrice: Number($('#total-price').value || 0),
+        advancePaid: Number($('#advance-paid').value || 0),
+        deliveryDate: $('#delivery-date').value,
+        note: $('#order-note').value.trim(),
+        status: 'pending',
+        createdAt: Date.now(),
+      };
+
+      if (useFirebase && db && currentUser) {
+        try {
+          const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+          await addDoc(colRef, newOrder);
+        } catch (err) {
+          console.error('Firestore add error:', err);
+        }
+      } else {
+        newOrder.id = 'local_' + Date.now();
+        orders.unshift(newOrder);
+        renderDashboard();
+        renderOrders();
+      }
+
+      $('#order-form').reset();
+      $('#delivery-date').valueAsDate = new Date();
+      if (currentOwner === 'abir' || currentOwner === 'adnan') {
+        const radio = document.querySelector(`input[name="owner"][value="${currentOwner}"]`);
+        if (radio) radio.checked = true;
+      }
+      showToast(i18n[lang].savedToast);
+    });
+
+    // ==================== UPDATE & DELETE ====================
+    window.updateOrderStatus = async (id, status) => {
+      if (useFirebase && db && currentUser) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'orders', id);
+          await updateDoc(docRef, { status });
+        } catch (err) {
+          console.error('Firestore update error:', err);
+        }
+      } else {
+        const idx = orders.findIndex((o) => o.id === id);
+        if (idx !== -1) {
+          orders[idx].status = status;
+          renderDashboard();
+          renderOrders();
+        }
+      }
+      showToast(i18n[lang].updatedToast);
+    };
+
+    window.askDeleteOrder = (id) => {
+      deleteTargetId = id;
+      $('#confirm-modal').classList.remove('hidden');
+      $('#confirm-modal').classList.add('flex');
+    };
+
+    $('#cancel-delete-btn').addEventListener('click', () => {
+      deleteTargetId = null;
+      $('#confirm-modal').classList.add('hidden');
+      $('#confirm-modal').classList.remove('flex');
+    });
+
+    $('#confirm-delete-btn').addEventListener('click', async () => {
+      if (!deleteTargetId) return;
+      const id = deleteTargetId;
+      deleteTargetId = null;
+      $('#confirm-modal').classList.add('hidden');
+      $('#confirm-modal').classList.remove('flex');
+
+      if (useFirebase && db && currentUser) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'orders', id);
+          await deleteDoc(docRef);
+        } catch (err) {
+          console.error('Firestore delete error:', err);
+        }
+      } else {
+        orders = orders.filter((o) => o.id !== id);
+        renderDashboard();
+        renderOrders();
+      }
+      showToast(i18n[lang].deletedToast);
+    });
+
+    // ==================== FIREBASE INIT ====================
+    async function initApp() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          const auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+
+          if (currentUser) {
+            useFirebase = true;
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+            onSnapshot(
+              colRef,
+              (snap) => {
+                orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                renderDashboard();
+                renderOrders();
+              },
+              (err) => console.error('Snapshot error:', err)
+            );
+          }
+        }
+      } catch (err) {
+        console.warn('Running in local mode:', err);
+      }
+      applyLanguage();
+    }
+
+    initApp();
+  </script>
 </body>
 </html>
