@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Next Gen Gadget Shop</title>
+<meta name="claude:search" content="Next Gen Gadget Shop is an order and advance-payment tracker for an online mobile phone seller. Add customers with phone, price and advance, confirm or cancel orders, and see a date-range dashboard of sales, advances and dues. English and Bengali, light and dark themes, animated modern design, like a simple CRM ledger.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f5fb;--card:#ffffffcc;--tx:#161a23;--mut:#6b7280;--bd:#e2e6f0;--pri:#5b5bf0;--pri2:#9b5cf6;--ok:#12a05c;--no:#e5484d;--warn:#c77a0a;--sh:0 8px 28px #5b5bf01f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f16;--card:#171a25cc;--tx:#eef0f7;--mut:#9aa1b2;--bd:#292e3d;--pri:#7c7cff;--pri2:#b07cff;--ok:#3ecf8e;--no:#ff7b80;--warn:#f5b04a;--sh:0 8px 28px #00000066;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f16;--card:#171a25cc;--tx:#eef0f7;--mut:#9aa1b2;--bd:#292e3d;--pri:#7c7cff;--pri2:#b07cff;--ok:#3ecf8e;--no:#ff7b80;--warn:#f5b04a;--sh:0 8px 28px #00000066;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:"Inter","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:15px;transition:background .4s,color .4s;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.35;z-index:-1;animation:fl 14s ease-in-out infinite alternate}
+.b1{width:300px;height:300px;background:var(--pri);top:-80px;left:-80px}
+.b2{width:260px;height:260px;background:var(--pri2);bottom:-60px;right:-60px;animation-delay:-6s}
+@keyframes fl{to{transform:translate(50px,40px) scale(1.15)}}
+main{max-width:720px;margin:0 auto;padding:14px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px;animation:dn .6s both}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));display:grid;place-items:center;font-size:22px;animation:pu 3s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 8px #7c7cff22}}
+.ttl{flex:1;min-width:0}
+.ttl h1{font-size:18px;margin:0;line-height:1.2;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl small{color:var(--mut);font-size:12px}
+.tg{display:flex;gap:6px}
+.tg button{height:36px;min-width:36px;padding:0 10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-size:13px;cursor:pointer;backdrop-filter:blur(8px);transition:transform .15s}
+.tg button:active{transform:scale(.92)}
+@keyframes dn{from{opacity:0;transform:translateY(-12px)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+nav{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--bd);margin-bottom:14px;position:relative;backdrop-filter:blur(8px)}
+nav button{flex:1;padding:10px 2px;border:0;background:none;color:var(--mut);border-radius:10px;font:inherit;font-weight:600;cursor:pointer;position:relative;z-index:1;transition:color .25s}
+nav button.on{color:#fff}
+#pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 16px)/3);border-radius:10px;background:linear-gradient(135deg,var(--pri),var(--pri2));transition:transform .35s cubic-bezier(.5,1.4,.5,1);box-shadow:0 4px 14px #5b5bf055}
+section{animation:up .45s both}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh);backdrop-filter:blur(10px);transition:transform .2s,box-shadow .2s}
+.card.a{animation:up .45s both}
+.card:hover{transform:translateY(-2px)}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+input{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--tx);font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px #7c7cff33}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.btn{padding:11px 12px;border:0;border-radius:10px;font:inherit;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));cursor:pointer;transition:transform .15s,filter .2s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.95)}
+.btn.ok{background:var(--ok)}.btn.no{background:var(--no)}.btn.gr{background:var(--mut)}
+.btn.full{width:100%;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;box-shadow:var(--sh);animation:up .5s both;backdrop-filter:blur(10px)}
+.stat small{color:var(--mut);display:block;font-size:12px;margin-bottom:4px}
+.stat b{font-size:21px}
+.stat.hi{grid-column:span 2;background:linear-gradient(135deg,var(--pri),var(--pri2));border:0;color:#fff}
+.stat.hi small{color:#ffffffcc}.stat.hi b{font-size:28px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:7px 14px;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:99px;font:inherit;font-size:13px;cursor:pointer;transition:all .2s}
+.chips button.on{background:var(--pri);border-color:var(--pri);color:#fff;transform:scale(1.05)}
+.tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;background:currentColor}
+.tag span{color:var(--bg);filter:invert(0)}
+.t-pending{color:var(--warn)}.t-confirmed{color:var(--ok)}.t-cancelled{color:var(--no)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mut{color:var(--mut);font-size:13px}.due{color:var(--warn);font-weight:700}
+.acts{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.acts .btn{flex:1;padding:9px 6px;font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:32px;animation:up .4s both}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<main>
+<header>
+<div class="logo">📱</div>
+<div class="ttl"><h1>Next Gen Gadget Shop</h1><small data-i="sub"></small></div>
+<div class="tg"><button id="lg" title="Language">বাং</button><button id="th" title="Theme">🌙</button><button id="out" class="hide" title="Logout">⎋</button></div>
+</header>
+<div id="login" class="card"><h2 data-i="login" style="margin:0;font-size:17px"></h2><label data-i="email"></label><input id="em" type="email" autocomplete="username"><label data-i="pass"></label><input id="pw" type="password" autocomplete="current-password"><button class="btn full" id="go" data-i="signin"></button><div class="due" id="err" style="margin-top:8px"></div></div>
+<div id="app" class="hide">
+<nav><div id="pill"></div>
+<button data-t="dash" class="on" data-i="t1"></button>
+<button data-t="add" data-i="t2"></button>
+<button data-t="list" data-i="t3"></button>
+</nav>
+
+<section id="dash">
+<div class="card">
+<div class="chips" id="rs">
+<button data-r="today" data-i="r1"></button><button data-r="7" data-i="r2"></button><button data-r="30" data-i="r3"></button><button data-r="all" data-i="r4"></button>
+</div>
+<div class="row">
+<div><label data-i="from"></label><input type="date" id="from"></div>
+<div><label data-i="to"></label><input type="date" id="to"></div>
+</div>
+</div>
+<div class="grid" id="stats"></div>
+</section>
+
+<section id="add" class="hide">
+<div class="card">
+<label data-i="name"></label><input id="n" autocomplete="off">
+<label data-i="phone"></label><input id="p" inputmode="tel" autocomplete="off">
+<label data-i="model"></label><input id="m" autocomplete="off">
+<div class="row">
+<div><label data-i="total"></label><input id="tot" type="number" inputmode="numeric" min="0"></div>
+<div><label data-i="adv"></label><input id="adv" type="number" inputmode="numeric" min="0"></div>
+</div>
+<label data-i="date"></label><input type="date" id="d">
+<div class="mut" style="margin-top:12px"><span data-i="due"></span>: <b id="dueP" class="due"></b></div>
+<button class="btn full" id="save" data-i="save"></button>
+<div class="mut" id="msg" style="margin-top:10px"></div>
+</div>
+</section>
+
+<section id="list" class="hide">
+<div class="card">
+<input id="q" data-ph="search">
+<div class="chips" style="margin-top:10px" id="fs">
+<button data-f="all" data-i="f1"></button><button data-f="pending" data-i="f2"></button><button data-f="confirmed" data-i="f3"></button><button data-f="cancelled" data-i="f4"></button>
+</div>
+</div>
+<div id="orders"></div>
+</section>
+</div>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const fbApp=initializeApp({apiKey:"AIzaSyDMMwfQ3Z36Z_R_xlsO2yYwaW4pgWkcmYU",authDomain:"next-gen-394c2.firebaseapp.com",projectId:"next-gen-394c2",storageBucket:"next-gen-394c2.firebasestorage.app",messagingSenderId:"204507742981",appId:"1:204507742981:web:c57666276099a66de96d6c"});
+const auth=getAuth(fbApp),col=collection(getFirestore(fbApp),"orders");
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let data=[];
+const $=s=>document.querySelector(s);
+const T={
+en:{sub:"Order & advance tracker",login:"Sign in",email:"Email",pass:"Password",signin:"Sign in",bad:"Wrong email or password.",m3:"Could not save. Check internet or login.",t1:"Dashboard",t2:"New customer",t3:"Orders",r1:"Today",r2:"7 days",r3:"30 days",r4:"All",from:"From",to:"To",name:"Customer name",phone:"Mobile number",model:"Phone / model",total:"Total price (৳)",adv:"Advance (৳)",date:"Date",due:"Due",save:"Save",search:"Search by name or number",f1:"All",f2:"Pending",f3:"Confirmed",f4:"Cancelled",
+s0:"Confirmed sales",s1:"Total orders",s2:"Advance collected",s3:"Confirmed orders",s4:"Due to receive",s5:"Cancelled orders",s6:"Cancelled value",s7:"Pending",
+pending:"Pending",confirmed:"Confirmed",cancelled:"Cancelled",ok:"Confirm",no:"Cancel",paid:"Got balance",re:"Back to pending",del:"Delete",sure:"Really delete?",empty:"No orders yet",tl:"Total",ad:"Advance",m1:"Please enter name and number.",m2:"Saved. Go to Orders to confirm or cancel."},
+bn:{sub:"অর্ডার ও অ্যাডভান্স হিসাব",login:"লগইন",email:"ইমেইল",pass:"পাসওয়ার্ড",signin:"লগইন করুন",bad:"ইমেইল বা পাসওয়ার্ড ভুল।",m3:"সেভ হয়নি। ইন্টারনেট বা লগইন দেখুন।",t1:"ড্যাশবোর্ড",t2:"নতুন কাস্টমার",t3:"অর্ডার",r1:"আজ",r2:"৭ দিন",r3:"৩০ দিন",r4:"সব",from:"শুরুর তারিখ",to:"শেষ তারিখ",name:"কাস্টমারের নাম",phone:"মোবাইল নম্বর",model:"কোন মোবাইল / মডেল",total:"মোট দাম (৳)",adv:"অ্যাডভান্স (৳)",date:"তারিখ",due:"বাকি",save:"সেভ করুন",search:"নাম বা নম্বর দিয়ে খুঁজুন",f1:"সব",f2:"অপেক্ষমাণ",f3:"কনফার্ম",f4:"ক্যানসেল",
+s0:"কনফার্ম সেল",s1:"মোট অর্ডার",s2:"মোট অ্যাডভান্স",s3:"কনফার্ম অর্ডার",s4:"বাকি পাব",s5:"ক্যানসেল অর্ডার",s6:"ক্যানসেলের দাম",s7:"অপেক্ষমাণ",
+pending:"অপেক্ষমাণ",confirmed:"কনফার্ম",cancelled:"ক্যানসেল",ok:"কনফার্ম",no:"ক্যানসেল",paid:"বাকি পেয়েছি",re:"আবার অপেক্ষমাণ",del:"মুছুন",sure:"নিশ্চিত মুছুন?",empty:"কোনো অর্ডার নেই",tl:"মোট",ad:"অ্যাডভান্স",m1:"নাম ও নম্বর দিন।",m2:"সেভ হয়েছে। অর্ডার ট্যাবে গিয়ে কনফার্ম বা ক্যানসেল করুন।"}};
+let lang=ls("lang")==="bn"?"bn":"en",theme=ls("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+let filt="all",delId=null,anim=true,msgKey="",tab=0;
+const t=k=>T[lang][k];
+const fmt=n=>Number(n||0).toLocaleString(lang==="bn"?"bn-BD":"en-US");
+const tk=n=>"৳"+fmt(n);
+const num=v=>Math.max(0,Number(v)||0);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>iso(new Date());
+
+function applyTheme(){document.documentElement.dataset.theme=theme;$("#th").textContent=theme==="dark"?"☀️":"🌙";}
+function applyLang(){
+  document.documentElement.lang=lang;$("#lg").textContent=lang==="bn"?"EN":"বাং";
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
+  $("#dueP").textContent=tk(num($("#tot").value)-num($("#adv").value));
+  $("#msg").textContent=msgKey?t(msgKey):"";
+  renderStats();renderList();
+}
+$("#th").onclick=()=>{theme=theme==="dark"?"light":"dark";ls("theme",theme);applyTheme();};
+$("#lg").onclick=()=>{lang=lang==="bn"?"en":"bn";ls("lang",lang);applyLang();};
+
+const tabs=["dash","add","list"];
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  tab=tabs.indexOf(b.dataset.t);
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  $("#pill").style.transform="translateX("+(tab*100)+"%)";
+  tabs.forEach(id=>{const s=$("#"+id);s.classList.toggle("hide",id!==b.dataset.t);if(id===b.dataset.t){s.style.animation="none";s.offsetHeight;s.style.animation="";}});
+  anim=true;renderStats();renderList();
+});
+
+function setRange(r){
+  const n=new Date();
+  if(r==="all"){$("#from").value="";$("#to").value="";}
+  else{const f=new Date();f.setDate(n.getDate()-(r==="today"?0:Number(r)-1));$("#from").value=iso(f);$("#to").value=iso(n);}
+  document.querySelectorAll("#rs button").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
+  renderStats();
+}
+document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>setRange(b.dataset.r));
+$("#from").onchange=$("#to").onchange=()=>{document.querySelectorAll("#rs button").forEach(b=>b.classList.remove("on"));renderStats();};
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filt=b.dataset.f;anim=true;renderList();});
+$("#q").oninput=()=>{anim=false;renderList();};
+$("#tot").oninput=$("#adv").oninput=()=>{$("#dueP").textContent=tk(num($("#tot").value)-num($("#adv").value));};
+
+$("#save").onclick=()=>{
+  const name=$("#n").value.trim(),phone=$("#p").value.trim();
+  if(!name||!phone){msgKey="m1";$("#msg").textContent=t("m1");return;}
+  const id=Date.now();setDoc(doc(col,String(id)),{id,name,phone,model:$("#m").value.trim(),total:num($("#tot").value),adv:num($("#adv").value),date:$("#d").value||today(),status:"pending",by:auth.currentUser?.email||""}).catch(()=>{msgKey="m3";$("#msg").textContent=t("m3")});
+  ["n","p","m","tot","adv"].forEach(i=>$("#"+i).value="");
+  $("#dueP").textContent=tk(0);msgKey="m2";$("#msg").textContent=t("m2");
+};
+
+function setStatus(id,st){
+  const o=data.find(x=>x.id===id);if(!o)return;
+  const a=$("#t"+id),b=$("#a"+id);
+  if(a)o.total=num(a.value);if(b)o.adv=num(b.value);
+  anim=false;updateDoc(doc(col,String(id)),{status:st,total:o.total,adv:o.adv});
+}
+function payFull(id){const o=data.find(x=>x.id===id);if(o){anim=false;updateDoc(doc(col,String(id)),{adv:o.total});}}
+function del(id){
+  if(delId!==id){delId=id;anim=false;renderList();return;}
+  delId=null;anim=false;deleteDoc(doc(col,String(id)));
+}
+
+function count(el,to,money){
+  const dur=550,s=performance.now();
+  (function f(n){const p=Math.min(1,(n-s)/dur),e=1-Math.pow(1-p,3),v=Math.round(to*e);
+    el.textContent=money?tk(v):fmt(v);if(p<1)requestAnimationFrame(f);})(s);
+}
+function renderStats(){
+  const f=$("#from").value,to=$("#to").value;
+  const R=data.filter(o=>(!f||o.date>=f)&&(!to||o.date<=to));
+  const c=R.filter(o=>o.status==="confirmed"),x=R.filter(o=>o.status==="cancelled"),p=R.filter(o=>o.status==="pending");
+  const sum=(a,k)=>a.reduce((s,o)=>s+o[k],0);
+  const S=[[0,sum(c,"total"),1,"hi"],[1,R.length],[2,sum(R,"adv"),1],[3,c.length],[4,sum(c,"total")-sum(c,"adv"),1],[5,x.length],[6,sum(x,"total"),1],[7,p.length]];
+  $("#stats").innerHTML=S.map((s,i)=>`<div class="stat ${s[3]||""}" style="animation-delay:${i*50}ms"><small>${t("s"+s[0])}</small><b data-v="${s[1]}" data-m="${s[2]||0}">0</b></div>`).join("");
+  document.querySelectorAll("#stats b").forEach(b=>count(b,Number(b.dataset.v),b.dataset.m==="1"));
+}
+function renderList(){
+  document.querySelectorAll("#fs button").forEach(b=>b.classList.toggle("on",b.dataset.f===filt));
+  const q=$("#q").value.trim().toLowerCase();
+  const L=data.filter(o=>(filt==="all"||o.status===filt)&&(!q||o.name.toLowerCase().includes(q)||o.phone.includes(q)));
+  $("#orders").innerHTML=L.length?L.map((o,i)=>{
+    const d=o.total-o.adv;let acts="";
+    if(o.status==="pending")acts=`<button class="btn ok" onclick="setStatus(${o.id},'confirmed')">${t("ok")}</button><button class="btn no" onclick="setStatus(${o.id},'cancelled')">${t("no")}</button>`;
+    else{
+      if(o.status==="confirmed"&&d>0)acts+=`<button class="btn ok" onclick="payFull(${o.id})">${t("paid")}</button>`;
+      acts+=`<button class="btn gr" onclick="setStatus(${o.id},'pending')">${t("re")}</button>`;
+    }
+    acts+=`<button class="btn ${delId===o.id?"no":"gr"}" onclick="del(${o.id})">${delId===o.id?t("sure"):t("del")}</button>`;
+    const mid=o.status==="pending"?`<div class="row"><div><label>${t("total")}</label><input id="t${o.id}" type="number" inputmode="numeric" value="${o.total}"></div><div><label>${t("adv")}</label><input id="a${o.id}" type="number" inputmode="numeric" value="${o.adv}"></div></div>`:`<div class="mut" style="margin-top:8px">${t("tl")} ${tk(o.total)} · ${t("ad")} ${tk(o.adv)} · <span class="due">${t("due")} ${tk(d)}</span></div>`;
+    return `<div class="card ${anim?"a":""}" style="animation-delay:${Math.min(i,8)*50}ms"><div class="top"><b>${esc(o.name)}</b><span class="tag t-${o.status}"><span>${t(o.status)}</span></span></div><div class="mut">${esc(o.phone)}${o.model?" · "+esc(o.model):""} · ${o.date}${o.by?" · "+esc(o.by.split("@")[0]):""}</div>${mid}<div class="acts">${acts}</div></div>`;
+  }).join(""):`<div class="empty">📭<br>${t("empty")}</div>`;
+}
+$("#d").value=today();
+applyTheme();applyLang();setRange("30");
+Object.assign(window,{setStatus,payFull,del});
+let unsub=null;
+onAuthStateChanged(auth,u=>{
+  $("#login").classList.toggle("hide",!!u);$("#app").classList.toggle("hide",!u);$("#out").classList.toggle("hide",!u);
+  if(unsub){unsub();unsub=null;}
+  if(u)unsub=onSnapshot(col,s=>{data=s.docs.map(d=>d.data()).sort((a,b)=>b.id-a.id);renderStats();renderList();});
+  else data=[];
+});
+$("#go").onclick=()=>{$("#err").textContent="";signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value).catch(()=>{$("#err").textContent=t("bad")});};
+$("#out").onclick=()=>signOut(auth);
+</script>
+</body>
+</html>
