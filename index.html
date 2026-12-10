@@ -384,7 +384,7 @@ if (FIREBASE_CONFIG) {
     const [A, U, F] = await Promise.all(['app', 'auth', 'firestore'].map((n) => import(base + n + '.js')));
     const app = A.initializeApp(FIREBASE_CONFIG);
     const auth = U.getAuth(app), db = F.getFirestore(app);
-    const path = ['artifacts', 'next-gen-gadget-shop', 'public', 'data', 'orders'];
+    const path = ['orders'];
     const local = api;
     const read = () => { try { return JSON.parse(localStorage.getItem('ngg-orders')) || []; } catch { return []; } };
     let stop, failed = false, syncing = false;
