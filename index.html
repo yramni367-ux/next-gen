@@ -46,10 +46,11 @@ h3{font-size:19px;animation:text .5s both}
 #tabs button{padding:9px 2px;font-size:12.5px}
 .owner label{flex:1}.owner input{position:absolute;opacity:0}.owner span{display:block;text-align:center;padding:11px;border:1px solid var(--line);border-radius:12px;transition:.25s}.owner input:checked+span{background:var(--v);color:#fff}
 #del,#price{position:fixed;inset:0;background:#000a;padding:16px;overflow:auto;z-index:6}
+#login{position:fixed;inset:0;z-index:8;background:var(--bg);padding:16px;overflow:auto}
 </style>
 </head>
 <body>
-<header><span class="logo">📱</span><div class="title"><h2>Next Gen Gadget Shop</h2><small>অর্ডার ও অ্যাডভান্স হিসাব</small></div><button id="lang">EN</button><button id="theme">🌙</button></header>
+<header><span class="logo">📱</span><div class="title"><h2>Next Gen Gadget Shop</h2><small>অর্ডার ও অ্যাডভান্স হিসাব</small></div><button id="logout" hidden>🚪</button><button id="lang">EN</button><button id="theme">🌙</button></header>
 <div class="bar" id="owners"><button class="on" data-v="all">📊 সর্বমোট</button><button data-v="abir">👤 আবির</button><button data-v="adnan">👤 আদনান</button></div>
 <div class="bar" id="tabs"><button class="on" data-v="dash">🏠 ড্যাশবোর্ড</button><button data-v="new">➕ নতুন কাস্টমার</button><button data-v="list">📦 অর্ডার</button><button data-v="fresh">⏰ ২৪ ঘণ্টা</button></div>
 
@@ -81,6 +82,8 @@ h3{font-size:19px;animation:text .5s both}
 <div id="del" hidden><div class="card" style="max-width:340px;margin:30vh auto;background:var(--card)"><h3>🗑️ অর্ডার মুছে ফেলবেন?</h3><div class="bar"><button id="no">বাতিল</button><button id="yes" class="on" style="background:#e11d48">মুছে ফেলুন</button></div></div></div>
 
 <div id="price" hidden><form class="card" id="priceForm" style="max-width:340px;margin:25vh auto;background:var(--card)"><h3>✅ অর্ডার কনফার্ম</h3><label>💰 কত টাকায় দিলেন? (৳)<input id="final" type="number" min="0" required></label><div class="bar"><button type="button" id="priceNo">বাতিল</button><button class="on">কনফার্ম করুন</button></div></form></div>
+
+<div id="login" hidden><form class="card" id="loginForm" style="max-width:340px;margin:20vh auto"><h3>🔐 লগ ইন</h3><label>📧 ইমেইল<input id="email" type="email" required></label><label>🔑 পাসওয়ার্ড<input id="pass" type="password" required></label><div class="bar"><button class="on">ঢুকুন</button></div><p id="loginMsg"></p></form></div>
 
 <div id="modal" hidden>
   <div id="paper"><h2>Next Gen Gadget Shop</h2><p id="head"></p><table id="rows"></table><p>ধন্যবাদ! আবার আসবেন।</p></div>
@@ -360,24 +363,48 @@ fill();
 render();
 
 // Firebase (আগের মতো একই ডাটা পাথ)
-const FIREBASE_CONFIG = null; // এখানে আপনার firebaseConfig বসবে
-if (FIREBASE_CONFIG || (typeof __firebase_config !== 'undefined' && __firebase_config)) {
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDMMwfQ3Z36Z_R_xlsO2yYwaW4pgWkcmYU",
+  authDomain: "next-gen-394c2.firebaseapp.com",
+  projectId: "next-gen-394c2",
+  storageBucket: "next-gen-394c2.firebasestorage.app",
+  messagingSenderId: "204507742981",
+  appId: "1:204507742981:web:c57666276099a66de96d6c",
+  measurementId: "G-PNMD1R7GWP"
+};
+if (FIREBASE_CONFIG) {
+  const gate = $('#login'), msg = $('#loginMsg');
+  gate.hidden = false;
+  orders = [];
+  render();
   try {
     const base = 'https://www.gstatic.com/firebasejs/11.6.1/firebase-';
     const [A, U, F] = await Promise.all(['app', 'auth', 'firestore'].map((n) => import(base + n + '.js')));
-    const app = A.initializeApp(FIREBASE_CONFIG || JSON.parse(__firebase_config));
+    const app = A.initializeApp(FIREBASE_CONFIG);
     const auth = U.getAuth(app), db = F.getFirestore(app);
-    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) await U.signInWithCustomToken(auth, __initial_auth_token);
-    else await U.signInAnonymously(auth);
-    const path = ['artifacts', typeof __app_id !== 'undefined' ? __app_id : 'next-gen-gadget-shop', 'public', 'data', 'orders'];
+    const path = ['artifacts', 'next-gen-gadget-shop', 'public', 'data', 'orders'];
     api = {
       add: (o) => F.addDoc(F.collection(db, ...path), o),
       update: (id, data) => F.updateDoc(F.doc(db, ...path, id), data),
       remove: (id) => F.deleteDoc(F.doc(db, ...path, id)),
     };
-    F.onSnapshot(F.collection(db, ...path), (s) => { orders = s.docs.map((d) => ({ ...d.data(), id: d.id })); render(); });
+    $('#loginForm').onsubmit = (e) => {
+      e.preventDefault();
+      msg.textContent = '';
+      U.signInWithEmailAndPassword(auth, $('#email').value, $('#pass').value).catch(() => (msg.textContent = 'ইমেইল বা পাসওয়ার্ড ভুল'));
+    };
+    $('#logout').onclick = () => U.signOut(auth);
+    let stop;
+    U.onAuthStateChanged(auth, (user) => {
+      stop?.();
+      gate.hidden = !!user;
+      $('#logout').hidden = !user;
+      orders = [];
+      render();
+      if (user) stop = F.onSnapshot(F.collection(db, ...path), (s) => { orders = s.docs.map((d) => ({ ...d.data(), id: d.id })); render(); }, () => alert('ডাটা দেখার অনুমতি নেই'));
+    });
   } catch (err) {
-    console.warn('Local mode:', err);
+    msg.textContent = 'Firebase কানেক্ট হয়নি';
   }
 }
 </script>
