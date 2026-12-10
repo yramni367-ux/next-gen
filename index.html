@@ -54,6 +54,8 @@ h3{font-size:19px;animation:text .5s both}
 <div class="bar" id="owners"><button class="on" data-v="all">📊 সর্বমোট</button><button data-v="abir">👤 আবির</button><button data-v="adnan">👤 আদনান</button></div>
 <div class="bar" id="tabs"><button class="on" data-v="dash">🏠 ড্যাশবোর্ড</button><button data-v="new">➕ নতুন কাস্টমার</button><button data-v="list">📦 অর্ডার</button><button data-v="fresh">⏰ ২৪ ঘণ্টা</button></div>
 
+<p id="warn" class="card" style="color:#e11d48;font-weight:700" hidden></p>
+
 <main id="dash">
   <div class="bar" id="range"><button data-v="1">আজ</button><button data-v="7">৭ দিন</button><button class="on" data-v="30">৩০ দিন</button><button data-v="0">সব</button></div>
   <p class="card" id="period"></p>
@@ -383,10 +385,32 @@ if (FIREBASE_CONFIG) {
     const app = A.initializeApp(FIREBASE_CONFIG);
     const auth = U.getAuth(app), db = F.getFirestore(app);
     const path = ['artifacts', 'next-gen-gadget-shop', 'public', 'data', 'orders'];
-    api = {
-      add: (o) => F.addDoc(F.collection(db, ...path), o),
-      update: (id, data) => F.updateDoc(F.doc(db, ...path, id), data),
-      remove: (id) => F.deleteDoc(F.doc(db, ...path, id)),
+    const local = api;
+    const read = () => { try { return JSON.parse(localStorage.getItem('ngg-orders')) || []; } catch { return []; } };
+    let stop, failed = false, syncing = false;
+    // ক্লাউড না চললে ফোনেই সেভ হবে, আর কারণটা দেখাবে
+    const fail = (err) => {
+      if (!failed) { failed = true; stop?.(); api = local; orders = read(); render(); }
+      $('#warn').hidden = false;
+      $('#warn').textContent = `⚠️ অর্ডার শুধু এই ফোনে সেভ হচ্ছে। Firebase সমস্যা: ${err.code || err.message}`;
+    };
+    const cloud = {
+      add: (o) => F.addDoc(F.collection(db, ...path), o).catch((e) => { fail(e); local.add(o); }),
+      update: (id, data) => F.updateDoc(F.doc(db, ...path, id), data).catch(fail),
+      remove: (id) => F.deleteDoc(F.doc(db, ...path, id)).catch(fail),
+    };
+    api = cloud;
+    // ফোনে জমে থাকা অর্ডার ক্লাউডে তোলা
+    const sync = async () => {
+      if (syncing) return;
+      syncing = true;
+      try {
+        for (const { id, ...o } of read()) {
+          await F.addDoc(F.collection(db, ...path), o);
+          localStorage.setItem('ngg-orders', JSON.stringify(read().filter((x) => x.id !== id)));
+        }
+      } catch (e) { fail(e); }
+      syncing = false;
     };
     $('#loginForm').onsubmit = (e) => {
       e.preventDefault();
@@ -394,14 +418,16 @@ if (FIREBASE_CONFIG) {
       U.signInWithEmailAndPassword(auth, $('#email').value, $('#pass').value).catch(() => (msg.textContent = 'ইমেইল বা পাসওয়ার্ড ভুল'));
     };
     $('#logout').onclick = () => U.signOut(auth);
-    let stop;
     U.onAuthStateChanged(auth, (user) => {
       stop?.();
+      failed = false;
+      api = cloud;
+      $('#warn').hidden = true;
       gate.hidden = !!user;
       $('#logout').hidden = !user;
       orders = [];
       render();
-      if (user) stop = F.onSnapshot(F.collection(db, ...path), (s) => { orders = s.docs.map((d) => ({ ...d.data(), id: d.id })); render(); }, () => alert('ডাটা দেখার অনুমতি নেই'));
+      if (user) stop = F.onSnapshot(F.collection(db, ...path), (s) => { orders = s.docs.map((d) => ({ ...d.data(), id: d.id })); render(); if (!s.metadata.fromCache) sync(); }, fail);
     });
   } catch (err) {
     msg.textContent = 'Firebase কানেক্ট হয়নি';
